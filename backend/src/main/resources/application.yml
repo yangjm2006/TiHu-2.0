@@ -1,0 +1,57 @@
+server:
+  port: ${TIHU_PORT:22224}
+
+spring:
+  application:
+    name: tihu-backend
+  datasource:
+    url: ${TIHU_DB_URL:jdbc:mysql://127.0.0.1:3306/tihu}
+    username: ${TIHU_DB_USER:tihu}
+    password: ${TIHU_DB_PASSWORD:}
+  data:
+    redis:
+      host: ${TIHU_REDIS_HOST:127.0.0.1}
+      port: ${TIHU_REDIS_PORT:6379}
+      password: ${TIHU_REDIS_PASSWORD:}
+      database: ${TIHU_REDIS_DATABASE:1}
+  mail:
+    host: ${TIHU_SMTP_HOST:}
+    port: ${TIHU_SMTP_PORT:465}
+    username: ${TIHU_SMTP_USER:}
+    password: ${TIHU_SMTP_PASSWORD:}
+    properties:
+      "[mail.smtp.auth]": ${TIHU_SMTP_AUTH:true}
+      "[mail.smtp.ssl.enable]": ${TIHU_SMTP_SSL:true}
+      "[mail.smtp.ssl.checkserveridentity]": true
+      "[mail.smtp.connectiontimeout]": 5000
+      "[mail.smtp.timeout]": 5000
+      "[mail.smtp.writetimeout]": 5000
+  flyway:
+    baseline-on-migrate: ${TIHU_BASELINE_EXISTING_SCHEMA:false}
+    baseline-version: 1
+    clean-disabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+sa-token:
+  token-name: Authorization
+  timeout: 86400
+  is-concurrent: false
+  is-share: false
+  is-read-cookie: false
+  is-read-body: false
+  is-read-header: true
+  is-log: false
+
+tihu:
+  admin-invite-code: ${TIHU_ADMIN_INVITE_CODE:}
+  mail:
+    enabled: ${TIHU_MAIL_ENABLED:false}
+    secret: ${TIHU_OTP_SECRET:}
+    daily-limit: ${TIHU_MAIL_DAILY_LIMIT:30}
